@@ -1,0 +1,40 @@
+{% load static %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1>Minha Biblioteca</h1>
+
+<form method="POST" action=""> 
+    {% csrf_token %}
+    <input type="text" name="titulo" placeholder="Título" required>
+    <input type="text" name="autor" placeholder="Autor" required>
+    <button type="submit">Adicionar</button>
+</form>
+
+<hr>
+
+<ul>
+    {% for livro in livros %}
+        <li class="livro-item {% if livro.lido %}lido{% else %}pendente{% endif %}">
+            
+            <div class="info-livro">
+                <strong>{{ livro.titulo }}</strong> - {{ livro.autor }}
+            </div>
+
+            <div class="acoes">
+                {% if not livro.lido %}
+                    <a href="{% url 'marcar_lido' livro.id %}" class="btn-check">Marcar como lido</a>
+                {% endif %}
+
+                <a href="{% url 'deletar_livro' livro.id %}" class="btn-deletar">Deletar</a>
+            </div>
+        </li>
+    {% endfor %}
+</ul>          
+
+</body>
+</html>
